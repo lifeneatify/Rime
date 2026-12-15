@@ -1,0 +1,16 @@
+# Rime / Squirrel generated files
+build/
+*.userdb/
+*.userdb.txt
+plum/
+trash/
+sync/
+user.yaml
+
+# Local / OS junk
+.DS_Store
+*.bak
+*.patch
+installation.yaml
+
+nihongo-r.dict.yaml
