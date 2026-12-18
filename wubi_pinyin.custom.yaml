@@ -16,12 +16,12 @@ patch:
     #- { when: composing, accept: Return, send: Escape } #回车键是清除编码
     - { when: has_menu, accept: semicolon, send: 2 } #分号和单引号选第2候选字、第3候选字
     - { when: has_menu, accept: apostrophe, send: 3 }
-  "translator":
-    # 开启自动造词相关设置
-    enable_sentence: ture                # 是否开启自动造词
-    enable_user_dict: ture               # 是否开启用户词典（用户词典记录动态字词频，用户词）
-    enable_encoder: ture                 # 自动造词
-    encode_commit_history: ture          # 是否对已上屏的词自动造词
+  "translator/dictionary": wubi_pinyin.extended
+  # Use dotted paths so the rest of the schema's translator settings are preserved.
+  "translator/enable_sentence": true                # enable sentence composition
+  "translator/enable_user_dict": true               # record user word frequencies
+  "translator/enable_encoder": true                 # auto-learning of new phrases
+  "translator/encode_commit_history": true          # learn from committed text
 __patch:
 # Rx: emoji:customize:schema=wubi_pinyin {
   - patch/+:

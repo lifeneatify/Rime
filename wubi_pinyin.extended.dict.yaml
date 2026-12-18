@@ -3,7 +3,7 @@
 #
 # Wubi Pinyin Extended Dictionary(Basic)
 #
-#   Lifeneatify (Lifeneatify@gmail.com)
+#   Lifeneatify (lifeneatify@gmail.com)
 #
 # 部署位置：
 # ~/.config/ibus/rime  (Linux)
@@ -22,4 +22,5 @@ import_tables:
   - wubi86
   - wubi86.extended
 ---
-
+八达通	wdce	1
+爸妈	wqvc	1
