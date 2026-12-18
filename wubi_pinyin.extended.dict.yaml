@@ -1,0 +1,25 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# Wubi Pinyin Extended Dictionary(Basic)
+#
+#   Lifeneatify (Lifeneatify@gmail.com)
+#
+# 部署位置：
+# ~/.config/ibus/rime  (Linux)
+# ~/Library/Rime  (Mac OS)
+# %APPDATA%\Rime  (Windows)
+#
+# 於重新部署後生效
+#
+
+---
+name: wubi_pinyin.extended
+version: "2015.07.07"
+sort: by_weight
+use_preset_vocabulary: true
+import_tables:
+  - wubi86
+  - wubi86.extended
+---
+
