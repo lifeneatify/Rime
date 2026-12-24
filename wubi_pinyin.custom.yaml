@@ -23,6 +23,8 @@ patch:
   "translator/enable_encoder": true                 # auto-learning of new phrases
   "translator/encode_commit_history": true          # learn from committed text
 __patch:
+  - patch/+:
+      __include: wubi_pinyin.private:/patch?
 # Rx: emoji:customize:schema=wubi_pinyin {
   - patch/+:
       __include: emoji_suggestion:/patch

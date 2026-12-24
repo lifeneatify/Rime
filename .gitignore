@@ -12,5 +12,7 @@ user.yaml
 *.bak
 *.patch
 installation.yaml
+*.private.yaml
+*.private.dict.yaml
 
 nihongo-r.dict.yaml
