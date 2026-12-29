@@ -1,0 +1,31 @@
+# luna_pinyin_tw.custom.yaml
+# encoding: utf-8
+
+patch:
+  # Use the extended Luna Pinyin dictionary.
+  "translator/dictionary": luna_pinyin.extended
+
+  # Keep embedded Latin words from affecting abbreviation matching.
+  "speller/algebra/@before 0": xform/^([b-df-hj-np-tv-z])$/$1_/
+
+  # Show the extended charset toggle while keeping the shared zh_tw switch.
+  "switches/@before 2":
+    name: extended_charset
+    states: ["通用", "增廣"]
+
+  # Use the extended dictionary and filter rare characters.
+  "translator/enable_charset_filter": true
+  "engine/filters/@next": cjk_minifier
+
+  # Append easy_en as an English translation dictionary.
+  "schema/dependencies/@next": easy_en
+  "engine/translators/@next": table_translator@english
+  english:
+    dictionary: easy_en
+    spelling_hints: 9
+    enable_completion: false
+    enable_sentence: false
+    initial_quality: -3
+
+  # Keep slash symbol prefixes recognized.
+  "recognizer/patterns/punct": "^/([a-z]+|[0-9]0?)$"

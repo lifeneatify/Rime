@@ -1,0 +1,31 @@
+patch:
+  "translator/dictionary": wubi_pinyin.extended
+  "reverse_lookup/dictionary": pinyin_simp.extended
+  # Keep Wubi level-1 shorthand keys (e.g. e -> 有) ordered by the dictionary.
+  "translator/disable_user_dict_for_patterns":
+    - "^z.*$"
+    - "^[a-z]$"
+  "engine/translators/@before 2": table_translator@custom_phrase
+  custom_phrase:
+    dictionary: ""
+    user_dict: custom_phrase
+    db_class: stabledb
+    enable_completion: true
+    enable_sentence: true
+    initial_quality: 1
+  "key_binder/bindings":
+    #- { when: composing, accept: Return, send: Escape } #回车键是清除编码
+    - { when: has_menu, accept: semicolon, send: 2 } #分号和单引号选第2候选字、第3候选字
+    - { when: has_menu, accept: apostrophe, send: 3 }
+  # Use dotted paths so the rest of the schema's translator settings are preserved.
+  "translator/enable_sentence": true                # enable sentence composition
+  "translator/enable_user_dict": true               # record user word frequencies
+  "translator/enable_encoder": true                 # auto-learning of new phrases
+  "translator/encode_commit_history": true          # learn from committed text
+__patch:
+  - patch/+:
+      __include: wubi_pinyin.private:/patch?
+# Rx: emoji:customize:schema=wubi_pinyin {
+  - patch/+:
+      __include: emoji_suggestion:/patch
+# }

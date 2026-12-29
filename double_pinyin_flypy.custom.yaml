@@ -1,0 +1,23 @@
+# double_pinyin_flypy.custom.yaml
+# encoding: utf-8
+
+patch:
+  # Use the Luna Pinyin extended dictionary with Xiaohe double pinyin.
+  "translator/dictionary": luna_pinyin.extended
+  "translator/enable_charset_filter": true
+  "engine/filters/@next": cjk_minifier
+
+  # Apply Taiwan Traditional conversion while keeping the shared zh_tw switch.
+  "switches/@next":
+    name: zh_tw
+    reset: 1
+  taiwan:
+    opencc_config: t2tw.json
+    option_name: zh_tw
+  "engine/filters/@before 0": simplifier@taiwan
+
+  # Expose the shared custom phrase table.
+  "engine/translators/@before 1": table_translator@custom_phrase
+
+  # Keep slash symbol prefixes recognized.
+  "recognizer/patterns/punct": "^/([a-z]+|[0-9]0?)$"

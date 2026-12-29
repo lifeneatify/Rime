@@ -1,0 +1,107 @@
+# Rime schema
+# vim: set sw=2 sts=2 et:
+# encoding: utf-8
+
+schema:
+  schema_id: japanese
+  name: 日本語
+  version: 'v0.2'
+  author:
+    - ensigma96 <ensigma96@gmail.com>
+  dependencies:
+    - stroke
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 日本語, 英数 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+    - reverse_lookup_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: 'zyxwvutsrqponmlkjihgfedcba-_'
+  delimiter: " '"
+  algebra:
+    - 'derive/tsu/tu/'
+    - 'derive/_/x/'
+    - 'derive/_/l/'
+    - 'derive/-/q/'
+    # Add / remove rules as you wish
+    - 'derive/i_e/ye/'
+    # - 'derive/fu/hu/'
+
+translator:
+  dictionary: japanese
+  enable_completion: true
+  spelling_hints: 5
+  comment_format:
+    - 'xlit|q|ー|'
+  preedit_format:
+    - 'xlit|q|ー|'
+
+reverse_lookup:
+  dictionary: stroke
+  enable_completion: true
+  prefix: "`H"
+  suffix: "`"
+  tips: 〔筆畫〕
+  preedit_format:
+    - xlit/hspnz/一丨丿丶乙/
+  comment_format:
+    - 'xlit|q|ー|'
+
+punctuator:
+  import_preset: default
+  full_shape:
+    "，" : "、"
+    "<" : [ "〈", "《", "‹" ]
+    ">" : [ "〉", "》", "›" ]
+    "[" : [ "「", "【", "［" ]
+    "]" : [ "」", "】", "］" ]
+    "{" : [ "『", "｛" ]
+    "}" : [ "』", "｝" ]
+  half_shape:
+    "," : "、"
+    "<" : [ "〈", "《", "‹" ]
+    ">" : [ "〉", "》", "›" ]
+    "[" : [ "「", "【", "［" ]
+    "]" : [ "」", "】", "］" ]
+    "{" : [ "『", "｛" ]
+    "}" : [ "』", "｝" ]
+
+key_binder:
+  import_preset: default
+  bindings:
+    # Keep '-' available as the long vowel mark (e.g. グループ) even while
+    # candidates are shown, instead of letting the shared binding page up.
+    - { when: has_menu, accept: minus, send: minus }
+
+recognizer:
+  import_preset: default
+  patterns:
+    reverse_lookup: "`H[a-z]*`?$"
